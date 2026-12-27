@@ -1,6 +1,6 @@
 # 🌐 Wasit Manat — Personal Portfolio
 
-> A modern, fully responsive personal portfolio website for a Computer Science & Engineering student — built with pure HTML, CSS, and JavaScript. No frameworks. No dependencies. Just open `index.html` and go.
+> A modern, fully responsive personal portfolio website for a Computer Science & Engineering student — built with pure HTML, CSS, and JavaScript. No frameworks and no build step. Just open `index.html` and go.
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-00c9a7?style=flat-square&logo=github)](https://wasitmanat.github.io)
 [![GitHub](https://img.shields.io/badge/GitHub-wasitmanat-0f172a?style=flat-square&logo=github)](https://github.com/wasitmanat)
@@ -10,28 +10,32 @@
 
 ## ✨ Features
 
-- **Dark / Light Mode** — toggle with one click, preference saved in `localStorage`
+- **Dark / Light Mode** — dark by default, toggle with one click, preference saved in `localStorage`
 - **Typing Animation** — cycles through roles in the hero section
 - **Scroll Fade-In** — staggered reveal animations on scroll using IntersectionObserver
 - **Active Nav Highlight** — navbar link updates as you scroll through sections
-- **Project Filtering** — filter cards by category (Web / C++ / Other)
+- **Profile Photo** — falls back to an initials avatar if the image cannot load
+- **Project Filtering** — filter cards by category (Web / C/C++ / Java / Data / Other)
 - **Animated Skill Bars** — progress bars animate into view on scroll
-- **Live GitHub Stats** — streak, top languages, and contribution graph via `github-readme-stats`
+- **Live GitHub Stats** — stats and top languages via `github-readme-stats`, streak via `github-readme-streak-stats`
 - **Responsive** — mobile, tablet, and desktop layouts
 - **Downloadable Resume** — direct PDF download button in hero
-- **Frontend Contact Form** — ready to wire up to Formspree or any backend
-- **No frameworks** — zero npm, zero build step, zero dependencies
+- **Visitor Counter** — live visit count in the footer
+- **Contact Form (front end only)** — does not send messages until connected to Formspree or another backend
+- **No frameworks** — no npm and no build step; fonts and icons load from Google Fonts and Font Awesome
 
 ---
 
 ## 🗂️ Project Structure
 
 ```
-portfolio/
-├── index.html       # Main HTML — all sections and content
-├── styles.css       # All styling — variables, layout, animations, responsive
-├── script.js        # Theme toggle, typing animation, scroll effects, filtering
-├── CV__WASIT_MANAT.pdf  # Your resume (add this file for the download button)
+wasitmanat.github.io/
+├── index.html           # Main HTML — all sections and content
+├── styles.css           # All styling — variables, layout, animations, responsive
+├── script.js            # Theme toggle, typing animation, scroll effects, filtering, visitor counter
+├── wasit_manat.jpg      # Profile photo
+├── CV__WASIT_MANAT.pdf  # Resume opened by the Resume button
+├── LICENSE
 └── README.md
 ```
 
@@ -45,41 +49,53 @@ portfolio/
 4. Choose `main` branch → `/ (root)` → click **Save**
 5. Your site will be live at `https://<your-username>.github.io/<repo-name>`
 
-> **Tip:** If your repo is named exactly `wasitmanat.github.io`, it deploys to `https://wasitmanat.github.io` directly.
+> **Tip:** A repo named exactly `<your-username>.github.io` deploys to `https://<your-username>.github.io` directly. That is how this site is hosted.
 
 ---
 
 ## 🛠️ Customization Guide
 
-### Add Your Photo
-In `index.html`, find the `avatar-placeholder` block and replace it:
-```html
-<!-- Remove this block -->
-<div class="avatar-placeholder"> ... </div>
+### Change the Photo
+Replace `wasit_manat.jpg` in the root folder (a square image works best). If the file is missing, the hero shows the initials avatar instead.
 
-<!-- Add this instead -->
-<img src="photo.jpg" alt="Wasit Manat" class="avatar-img" />
-```
-Place `photo.jpg` in the root folder alongside `index.html`.
+### Update the Resume
+Replace `CV__WASIT_MANAT.pdf` and keep the same filename, or update the Resume link in `index.html`.
+
+### Visitor Counter
+The footer count uses the free [Abacus](https://abacus.jasoncameron.dev) service. It adds one visit per browser session on the live site only. Local previews show the count without adding to it.
+
+If you fork this project, change `COUNTER_PATH` in `script.js` so you get your own count. If you use a custom domain, also update the `isLive` check, which only matches `.github.io` addresses.
 
 ### Connect the Contact Form
-The form currently simulates a send. To make it real, sign up at [formspree.io](https://formspree.io) and replace the `setTimeout` block in `script.js`:
+The form currently only simulates sending, so **messages are not delivered**. To make it real, sign up at [formspree.io](https://formspree.io) and replace `handleFormSubmit()` in `script.js`:
 
 ```js
-// In handleFormSubmit(), replace the setTimeout with:
-const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: e.target.name.value,
-    email: e.target.email.value,
-    message: e.target.message.value,
-  }),
-});
+async function handleFormSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const success = document.getElementById('formSuccess');
+  btn.disabled = true;
+
+  try {
+    const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+    });
+    if (!response.ok) throw new Error('Send failed');
+    success.classList.add('show');
+    form.reset();
+  } catch (err) {
+    alert('Sorry, your message could not be sent. Please email me instead.');
+  } finally {
+    btn.disabled = false;
+  }
+}
 ```
 
 ### Add a New Project
-In `index.html`, duplicate any `.project-card` block inside `#projectsGrid` and update the content. Set `data-category` to `web`, `cpp`, or `other` for filtering:
+In `index.html`, duplicate any `.project-card` block inside `#projectsGrid` and update the content. Set `data-category` to `web`, `cpp`, `java`, `data`, or `other` for filtering:
 ```html
 <div class="project-card fade-in" data-category="web">
   ...

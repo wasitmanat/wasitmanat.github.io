@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,7 +38,7 @@
       </ul>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <i class="fas fa-moon" id="themeIcon"></i>
+          <i class="fas fa-sun" id="themeIcon"></i>
         </button>
         <button class="menu-toggle" id="menuToggle" aria-label="Menu">
           <span></span><span></span><span></span>
@@ -94,11 +94,11 @@
         <div class="hero-avatar-wrap">
           <div class="avatar-ring ring-1"></div>
           <div class="avatar-ring ring-2"></div>
-          <div class="avatar-placeholder">
+          <img src="wasit_manat.jpg" alt="Wasit Manat" class="avatar-img" width="230" height="230" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <!-- Shown only when the photo cannot be loaded -->
+          <div class="avatar-placeholder" style="display:none;" role="img" aria-label="Wasit Manat">
             <span class="avatar-initials">WM</span>
-            <div class="avatar-label">Add your photo</div>
           </div>
-          <!-- Replace src below with your actual photo: <img src="photo.jpg" alt="Wasit Manat" class="avatar-img" /> -->
           <div class="avatar-badge-float">
             <i class="fas fa-code"></i> CSE @ BUBT
           </div>
@@ -124,9 +124,9 @@
             tech-driven solutions and creating meaningful impact.
           </p>
           <p>
-            Beyond code, I serve as a <strong>Donor Relations Officer (WASH)</strong> at
-            BASMAH, bridging technology and humanitarian work. I'm also an avid
-            photographer and volunteer, having documented cultural events and led
+            Beyond code, I serve as a <strong>Donor Relations Officer</strong> at
+            BASMAH and co-founded <strong>Amaarah</strong>, a Dhaka-based brand. I'm also an
+            avid photographer and volunteer, having documented cultural events and led
             community programs.
           </p>
           <p>
@@ -136,7 +136,7 @@
           </p>
           <div class="about-stats">
             <div class="stat-card">
-              <span class="stat-num">3.62</span>
+              <span class="stat-num">3.46</span>
               <span class="stat-label">CGPA</span>
             </div>
             <div class="stat-card">
@@ -160,8 +160,8 @@
             <div class="edu-info">
               <h4>B.Sc. in Computer Science &amp; Engineering</h4>
               <p class="edu-school">Bangladesh University of Business and Technology (BUBT)</p>
-              <span class="edu-date">Jan 2023 – Dec 2027 (Expected)</span>
-              <span class="edu-grade">CGPA: 3.62</span>
+              <span class="edu-date">Jan 2023 – Apr 2027 (Expected)</span>
+              <span class="edu-grade">CGPA: 3.46</span>
             </div>
           </div>
           <div class="edu-card">
@@ -227,6 +227,11 @@
               <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="60"></div></div>
             </div>
           </div>
+          <div class="badge-wrap skill-extra">
+            <span class="skill-badge"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-badge"><i class="fab fa-php"></i> PHP</span>
+          </div>
         </div>
 
         <!-- Web -->
@@ -248,10 +253,38 @@
           </div>
         </div>
 
+        <!-- Data -->
+        <div class="skill-category fade-in">
+          <h3><i class="fas fa-database"></i> Data &amp; Databases</h3>
+          <div class="badge-wrap">
+            <span class="skill-badge"><i class="fas fa-database"></i> MySQL</span>
+            <span class="skill-badge"><i class="fas fa-table"></i> pandas</span>
+            <span class="skill-badge"><i class="fas fa-square-root-variable"></i> NumPy</span>
+            <span class="skill-badge"><i class="fas fa-brain"></i> scikit-learn</span>
+            <span class="skill-badge"><i class="fas fa-chart-line"></i> Matplotlib</span>
+            <span class="skill-badge"><i class="fas fa-chart-column"></i> Seaborn</span>
+            <span class="skill-badge"><i class="fas fa-chart-pie"></i> Plotly</span>
+          </div>
+        </div>
+
+        <!-- Administration -->
+        <div class="skill-category fade-in">
+          <h3><i class="fas fa-clipboard-list"></i> Administration &amp; Communication</h3>
+          <div class="badge-wrap">
+            <span class="skill-badge soft"><i class="fas fa-list-check"></i> Project Management</span>
+            <span class="skill-badge soft"><i class="fas fa-box"></i> Order Handling</span>
+            <span class="skill-badge soft"><i class="fas fa-user-check"></i> Volunteer Supervision</span>
+            <span class="skill-badge soft"><i class="fas fa-comments"></i> Donor Communication</span>
+            <span class="skill-badge soft"><i class="fas fa-hand-holding-heart"></i> Donor Development</span>
+            <span class="skill-badge soft"><i class="fas fa-headset"></i> Customer Relations</span>
+          </div>
+        </div>
+
         <!-- Tools -->
         <div class="skill-category fade-in">
           <h3><i class="fas fa-tools"></i> Tools &amp; Software</h3>
           <div class="badge-wrap">
+            <span class="skill-badge"><i class="fab fa-git-alt"></i> Git</span>
             <span class="skill-badge"><i class="fab fa-github"></i> GitHub</span>
             <span class="skill-badge"><i class="fas fa-code"></i> VS Code</span>
             <span class="skill-badge"><i class="fas fa-cube"></i> CodeBlocks</span>
@@ -289,23 +322,78 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="web">Web</button>
         <button class="filter-btn" data-filter="cpp">C/C++</button>
+        <button class="filter-btn" data-filter="java">Java</button>
+        <button class="filter-btn" data-filter="data">Data</button>
         <button class="filter-btn" data-filter="other">Other</button>
       </div>
       <div class="projects-grid" id="projectsGrid">
 
         <div class="project-card fade-in" data-category="web">
           <div class="project-top">
+            <div class="project-icon"><i class="fas fa-car"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/wasitmanat/Vehicle-Rental-Management-System-VRMS" target="_blank" rel="noopener" title="GitHub" aria-label="Vehicle Rental Management System on GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Vehicle Rental Management System</h3>
+          <p class="project-desc">
+            A team-of-five web app that manages customers, vehicles, bookings,
+            payments and returns. I wrote the customer registration, login and
+            password reset module.
+          </p>
+          <div class="tech-stack">
+            <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="java">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-user-secret"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/wasitmanat/DetectiveMysteryGame" target="_blank" rel="noopener" title="GitHub" aria-label="Detective Mystery Game on GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Detective Mystery Game</h3>
+          <p class="project-desc">
+            A desktop game with a three-level campaign, saved profiles, timed
+            cases and scoring. Built around five design patterns to keep the game
+            logic separate from the interface.
+          </p>
+          <div class="tech-stack">
+            <span>Java 21</span><span>Swing</span><span>Maven</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="data">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/wasitmanat/Traffic_accidents" target="_blank" rel="noopener" title="GitHub" aria-label="Traffic Accident Severity Prediction on GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Traffic Accident Severity Prediction</h3>
+          <p class="project-desc">
+            Prepared and analyzed 209,306 crash records, compared three
+            classification models, and presented the findings in charts and a
+            written report.
+          </p>
+          <div class="tech-stack">
+            <span>Python</span><span>pandas</span><span>scikit-learn</span><span>Plotly</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <div class="project-top">
             <div class="project-icon"><i class="fas fa-store"></i></div>
             <div class="project-links">
-              <a href="https://github.com/wasitmanat" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" title="Live Demo" class="disabled"><i class="fas fa-external-link-alt"></i></a>
+              <a href="https://www.facebook.com/techfashnagar23" target="_blank" rel="noopener" title="Facebook" aria-label="TechFash Nagar on Facebook"><i class="fab fa-facebook"></i></a>
             </div>
           </div>
           <h3 class="project-title">TechFash Nagar E-commerce</h3>
           <p class="project-desc">
-            Founder &amp; CEO of TechFash Nagar — an online tech &amp; fashion
-            marketplace built to bridge local artisans with digital customers.
-            Manages product listings, orders, and customer relations.
+            An online shop for electric and lifestyle products that I founded and
+            ran from Sep 2023 to Sep 2024. I managed product listings, orders and
+            customer relations.
           </p>
           <div class="tech-stack">
             <span>HTML</span><span>CSS</span><span>JavaScript</span>
@@ -316,8 +404,8 @@
           <div class="project-top">
             <div class="project-icon"><i class="fas fa-globe"></i></div>
             <div class="project-links">
-              <a href="https://github.com/wasitmanat" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              <a href="https://github.com/wasitmanat/wasitmanat.github.io" target="_blank" rel="noopener" title="GitHub" aria-label="Portfolio on GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://wasitmanat.github.io" title="Live Demo" aria-label="Live site"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
           <h3 class="project-title">Personal Portfolio Website</h3>
@@ -483,47 +571,59 @@
 
         <div class="timeline-item fade-in">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">Present</div>
+          <div class="timeline-date">Sep 2026 — Present</div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <span class="tl-role">Co-Founder</span>
+              <span class="tl-company"><a href="https://www.facebook.com/amaarahofficial" target="_blank" rel="noopener">Amaarah</a></span>
+            </div>
+            <p>Co-founded a Dhaka-based brand offering a curated range of everyday luxury products.</p>
+            <div class="tl-tags"><span>Entrepreneurship</span><span>Full-time</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Jan 2026 — Dec 2026</div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <span class="tl-role">Vice Chairman</span>
+              <span class="tl-company">Basmah Foundation</span>
+            </div>
+            <div class="tl-tags"><span>Leadership</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Oct 2025 — Present</div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <span class="tl-role">Donor Relations Officer</span>
+              <span class="tl-company">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b4/BASMAH_Charitable_Organization_Logo.png/200px-BASMAH_Charitable_Organization_Logo.png" alt="BASMAH" class="org-logo" onerror="this.style.display='none'" />
+                <a href="https://basmah.org" target="_blank" rel="noopener">BASMAH</a>
+              </span>
+            </div>
+            <p>Handling donor communication and donor development for a humanitarian nonprofit.</p>
+            <div class="tl-tags"><span>Donor Relations</span><span>Part-time</span><span>Remote</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Jan 2025 — Sep 2025</div>
           <div class="timeline-card">
             <div class="tl-header">
               <span class="tl-role">Donor Relations Officer (WASH)</span>
               <span class="tl-company">
                 <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b4/BASMAH_Charitable_Organization_Logo.png/200px-BASMAH_Charitable_Organization_Logo.png" alt="BASMAH" class="org-logo" onerror="this.style.display='none'" />
-                BASMAH Charitable Organization
+                <a href="https://basmah.org" target="_blank" rel="noopener">BASMAH</a>
               </span>
             </div>
-            <p>Managing donor relationships for WASH (Water, Sanitation &amp; Hygiene)
-            programs — bridging humanitarian development with strategic communication
-            and stakeholder engagement.</p>
-            <div class="tl-tags"><span>Donor Relations</span><span>WASH</span><span>NGO</span></div>
-          </div>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">Sep 2024 — Present</div>
-          <div class="timeline-card">
-            <div class="tl-header">
-              <span class="tl-role">Campus Ambassador</span>
-              <span class="tl-company">Varsitian Deeni Poribar</span>
-            </div>
-            <p>Representing and promoting the organization on BUBT campus, coordinating
-            religious and social activities, and mobilizing student participation.</p>
-            <div class="tl-tags"><span>Leadership</span><span>Community</span></div>
-          </div>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">Sep 2023 — Present</div>
-          <div class="timeline-card">
-            <div class="tl-header">
-              <span class="tl-role">Founder &amp; CEO</span>
-              <span class="tl-company">TechFash Nagar</span>
-            </div>
-            <p>Founded and currently operating an online tech &amp; fashion venture,
-            handling product management, customer relations, and business development.</p>
-            <div class="tl-tags"><span>Entrepreneurship</span><span>E-commerce</span></div>
+            <p>Managed donor relationships for Water, Sanitation and Hygiene (WASH) programs, combining donor
+            communication with project management.</p>
+            <div class="tl-tags"><span>Donor Relations</span><span>WASH</span><span>Part-time</span><span>Remote</span></div>
           </div>
         </div>
 
@@ -535,9 +635,22 @@
               <span class="tl-role">Event Organizer</span>
               <span class="tl-company">BUBT Youth for Deen</span>
             </div>
-            <p>Organized "Journey to Deen" — a Daylong Islamic Halakah with ~120 attendees.
-            Supervised 10 volunteers and coordinated all logistics for the event.</p>
-            <div class="tl-tags"><span>Event Management</span><span>120+ Attendees</span><span>Team of 10</span></div>
+            <p>Organized "Journey to Deen", a daylong Islamic halakah with about 120 attendees, and
+            supervised up to ten volunteers.</p>
+            <div class="tl-tags"><span>Event Management</span><span>~120 Attendees</span><span>Team of 10</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Nov 2024 — Nov 2025</div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <span class="tl-role">Photographer (Internship)</span>
+              <span class="tl-company">Islam Zone</span>
+            </div>
+            <p>Covered events as a photographer.</p>
+            <div class="tl-tags"><span>Photography</span><span>Events</span></div>
           </div>
         </div>
 
@@ -549,23 +662,35 @@
               <span class="tl-role">Volunteer Photographer</span>
               <span class="tl-company">Ruhama Publication</span>
             </div>
-            <p>Contributed to a documentary project at the Islami Book Fair 2024,
-            showcasing storytelling through impactful imagery.</p>
+            <p>Contributed photographs to a documentary project at the Islami Book Fair 2024.</p>
             <div class="tl-tags"><span>Photography</span><span>Documentary</span></div>
           </div>
         </div>
 
         <div class="timeline-item fade-in">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">Sep 2024</div>
+          <div class="timeline-date">Sep 2024 — Present</div>
           <div class="timeline-card">
             <div class="tl-header">
-              <span class="tl-role">Volunteer Photographer</span>
-              <span class="tl-company">Islam Zone</span>
+              <span class="tl-role">Campus Ambassador</span>
+              <span class="tl-company">Varsitian Deeni Poribar</span>
             </div>
-            <p>Documented the Islami Book Fair 2024, capturing its cultural essence
-            and energy through impactful imagery.</p>
-            <div class="tl-tags"><span>Photography</span><span>Culture</span></div>
+            <p>Representing the organization at BUBT, coordinating activities and encouraging students to take part.</p>
+            <div class="tl-tags"><span>Leadership</span><span>Community</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Sep 2023 — Sep 2024</div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <span class="tl-role">Founder</span>
+              <span class="tl-company"><a href="https://www.facebook.com/techfashnagar23" target="_blank" rel="noopener">TechFash Nagar</a></span>
+            </div>
+            <p>Started an online shop for electric and lifestyle products, with over BDT 42,000 in total sales.
+            Looked after product listings, orders and customer relations.</p>
+            <div class="tl-tags"><span>Entrepreneurship</span><span>E-commerce</span></div>
           </div>
         </div>
 
@@ -693,7 +818,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year"></span> Wasit Manat. Designed &amp; built with ♥ in Dhaka, Bangladesh.</p>
+        <p>© <span id="year"></span> Wasit Manat. Designed &amp; built with ♥ in Dhaka, Bangladesh.<span class="visitor-counter" id="visitor-counter"> &nbsp;·&nbsp; <i class="fa-solid fa-eye"></i> <span id="visitor-count">–</span> visits</span></p>
         <a href="#home" class="back-top"><i class="fas fa-arrow-up"></i> Back to top</a>
       </div>
     </div>

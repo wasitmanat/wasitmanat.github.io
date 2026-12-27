@@ -396,8 +396,8 @@ button { cursor: pointer; font-family: var(--font-body); border: none; backgroun
 .hero-right { position: relative; }
 .hero-avatar-wrap {
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: 320px;
+  height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -414,8 +414,8 @@ button { cursor: pointer; font-family: var(--font-body); border: none; backgroun
 @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 .avatar-placeholder {
-  width: 200px;
-  height: 200px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
   background: var(--surface2);
   border: 2px solid var(--border);
@@ -438,8 +438,8 @@ button { cursor: pointer; font-family: var(--font-body); border: none; backgroun
   font-family: var(--font-mono);
 }
 .avatar-img {
-  width: 200px;
-  height: 200px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent);
@@ -684,6 +684,9 @@ button { cursor: pointer; font-family: var(--font-body); border: none; backgroun
   color: var(--accent);
   background: var(--accent-glow);
 }
+.skill-extra { margin-top: 1.1rem; }
+.tl-company a { color: inherit; }
+.tl-company a:hover { text-decoration: underline; }
 .skill-badge.soft { border-radius: var(--radius-sm); }
 .skill-badge i { font-size: 0.75rem; }
 
@@ -1217,7 +1220,11 @@ button { cursor: pointer; font-family: var(--font-body); border: none; backgroun
 @media (max-width: 900px) {
   .hero-content { grid-template-columns: 1fr; text-align: center; }
   .hero-left { max-width: 100%; }
-  .hero-right { display: none; }
+  .hero-right { order: -1; display: flex; justify-content: center; }
+  .hero-avatar-wrap { width: 250px; height: 250px; }
+  .avatar-img, .avatar-placeholder { width: 184px; height: 184px; }
+  .avatar-badge-float { bottom: 6px; right: -6px; }
+  .hero-scroll-hint { display: none; }
   .hero-badge { display: inline-flex; }
   .hero-tagline { max-width: 100%; }
   .hero-ctas { justify-content: center; }

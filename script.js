@@ -8,7 +8,7 @@ const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
 
 // Load saved theme
-const savedTheme = localStorage.getItem('theme') || 'light';
+const savedTheme = localStorage.getItem('theme') || 'dark';
 html.setAttribute('data-theme', savedTheme);
 updateThemeIcon(savedTheme);
 updateGitHubImages(savedTheme);
@@ -202,6 +202,33 @@ function handleFormSubmit(e) {
 
 /* ---- FOOTER YEAR ---- */
 document.getElementById('year').textContent = new Date().getFullYear();
+
+
+/* ---- VISITOR COUNTER ---- */
+// Counts one visit per browser session on the live site. Local previews only
+// read the number. A dash is shown if the service is unavailable.
+const COUNTER_PATH = 'pf-7c41e9b2/visits';
+
+async function loadVisitorCount() {
+  const countEl = document.getElementById('visitor-count');
+  const isLive = location.hostname.endsWith('.github.io');
+  let counted = false;
+  try { counted = sessionStorage.getItem('visit-counted') === '1'; } catch (e) { /* storage blocked */ }
+  const action = isLive && !counted ? 'hit' : 'get';
+  try {
+    const res = await fetch(`https://abacus.jasoncameron.dev/${action}/${COUNTER_PATH}`);
+    // 404 on a read means nobody has visited the live site yet
+    const notStarted = action === 'get' && res.status === 404;
+    if (!res.ok && !notStarted) return;
+    const value = notStarted ? 0 : (await res.json()).value;
+    if (!Number.isFinite(value)) return;
+    if (action === 'hit') {
+      try { sessionStorage.setItem('visit-counted', '1'); } catch (e) { /* storage blocked */ }
+    }
+    countEl.textContent = value.toLocaleString('en-US');
+  } catch (e) { /* service unreachable: keep the dash */ }
+}
+loadVisitorCount();
 
 
 /* ---- SMOOTH SCROLL POLYFILL (for older browsers) ---- */
